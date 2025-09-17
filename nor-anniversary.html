@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guild Anniversaries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    header, footer {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    .form-group {
+      margin: 0.5rem 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: none;
+      width: 300px;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      background-color: #00c6ff;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #membersContainer {
+      margin-top: 1rem;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .member-block {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    #card {
+      margin-top: 2rem;
+      padding: 3rem;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 800px;
+      display: none;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    #card h2 {
+      font-size: 2.8rem;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #card p {
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .divider-img {
+      margin: 1rem auto;
+      width: 300px;
+      height: auto;
+    }
+
+    .asterisk-line {
+      margin: 1rem 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.3rem;
+      color: #ffd700;
+    }
+
+    footer p {
+      font-size: 1.4rem;
+      color: #ffd700;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header style="margin-bottom: 2rem;">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+      <img src="shield.png" alt="Shield" style="height: 48px;" />
+      <h1>Guild Anniversaries</h1>
+      <img src="shield.png" alt="Shield" style="height: 48px;" />
+    </div>
+    <img src="sword-divider-1.png" alt="Divider" class="divider-img" />
+  </header>
+
+  <div class="form-group">
+    <label for="date">Today's Date:</label>
+    <input type="date" id="date" />
+  </div>
+
+  <div id="membersContainer"></div>
+  <button onclick="addMember()">➕ Add Guild Member</button>
+  <button onclick="generateCard()">Generate Card</button>
+
+  <div id="card">
+    <header style="margin-bottom: 2rem;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+        <img src="shield.png" alt="Shield" style="height: 48px;" />
+        <h2>Guild Anniversaries</h2>
+        <img src="shield.png" alt="Shield" style="height: 48px;" />
+      </div>
+      <img src="sword-divider-1.png" alt="Divider" class="divider-img" />
+    </header>
+
+    <p>On this day, <span class="highlight" id="cardDate"></span>, we celebrate the <span class="highlight" id="legacyWord"></span> of:</p>
+    <div class="asterisk-line">* * * * * * * * *</div>
+    <div id="memberEntries"></div>
+
+    <footer>
+      <p>🌟 We hope for many years to come! Hail *NOR/ 🌟</p>
+    </footer>
+  </div>
+
+  <script>
+    let memberCount = 0;
+
+    function addMember() {
+      memberCount++;
+      const container = document.getElementById('membersContainer');
+
+      const block = document.createElement('div');
+      block.className = 'member-block';
+      block.innerHTML = `
+        <div class="form-group">
+          <label for="name${memberCount}">Name:</label>
+          <input type="text" id="name${memberCount}" />
+        </div>
+        <div class="form-group">
+          <label for="rank${memberCount}">Current Rank (required):</label>
+          <input type="text" id="rank${memberCount}" required />
+        </div>
+        <div class="form-group">
+          <label for="currentRealm${memberCount}">Current Realm (optional):</label>
+          <input type="text" id="currentRealm${memberCount}" />
+        </div>
+        <div class="form-group">
+          <label for="originalRealm${memberCount}">Original Realm:</label>
+          <input type="text" id="originalRealm${memberCount}" />
+        </div>
+        <div class="form-group">
+          <label for="recruitDate${memberCount}">Recruitment Date:</label>
+          <input type="date" id="recruitDate${memberCount}" />
+        </div>
+      `;
+      container.appendChild(block);
+    }
+
+    function generateCard() {
+      const dateInput = document.getElementById('date').value;
+      if (!dateInput) {
+        alert('Please select today\'s date.');
+        return;
+      }
+
+      const [year, month, day] = dateInput.split("-");
+      const today = new Date(year, month - 1, day);
+      const displayDate = today.toLocaleDateString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      const entries = [];
+
+      for (let i = 1; i <= memberCount; i++) {
+        const name = document.getElementById(`name${i}`).value.trim();
+        const rank = document.getElementById(`rank${i}`).value.trim();
+        let currentRealm = document.getElementById(`currentRealm${i}`).value.trim();
+        const originalRealm = document.getElementById(`originalRealm${i}`).value.trim();
+        const recruitDateRaw = document.getElementById(`recruitDate${i}`).value;
+
+        if (!rank) {
+          alert(`Please enter a rank for member ${i}.`);
+          return;
+        }
+
+        if (name && originalRealm && recruitDateRaw) {
+          const [rYear, rMonth, rDay] = recruitDateRaw.split("-");
+          const recruitDateObj = new Date(rYear, rMonth - 1, rDay);
+          const recruitDate = recruitDateObj.toLocaleDateString(undefined, {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+
+          let yearsServed = today.getFullYear() - recruitDateObj.getFullYear();
+          const anniversaryThisYear = new Date(today.getFullYear(), recruitDateObj.getMonth(), recruitDateObj.getDate());
+          if (today < anniversaryThisYear) {
+            yearsServed--;
+          }
+
+          const realmText = currentRealm ? `in <span class="highlight">${currentRealm}</span>` : ``;
+
+                   let entry = `
+            <div class="member-entry">
+              <p><span class="highlight">${rank} ${name}</span> ${realmText}, originally recruited in <span class="highlight">${originalRealm}</span> on <span class="highlight">${recruitDate}</span>. Honored for <span class="highlight">${yearsServed}</span> years of service to the New OutRiders.</p>
+          `;
+
+          if (i < memberCount) {
+            entry += `<img src="sword-divider-1.png" alt="Divider" class="divider-img" />`;
+          }
+
+          entry += `</div>`;
+          entries.push(entry);
+        }
+      }
+
+      if (entries.length === 0) {
+        alert('Please add at least one complete guild member entry.');
+        return;
+      }
+
+      document.getElementById('cardDate').textContent = displayDate;
+      document.getElementById('memberEntries').innerHTML = entries.join('');
+      document.getElementById('legacyWord').textContent = entries.length === 1 ? 'legacy' : 'legacies';
+      document.getElementById('card').style.display = 'block';
+    }
+
+    // Add one member by default
+    addMember();
+  </script>
+</body>
+</html>
